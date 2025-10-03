@@ -1,0 +1,16 @@
+2025-10-02 18:56:30,515 - INFO - Starting daily time entry check...
+2025-10-02 18:56:30,515 - INFO - Checking time entries for: 2025-10-01
+2025-10-02 18:56:30,515 - INFO - Fetching time entries for 2025-10-01
+2025-10-02 18:56:31,198 - INFO - Retrieved 1 time entries
+2025-10-02 18:56:31,201 - INFO - Total hours logged: 7.0
+2025-10-02 18:56:31,202 - INFO - Hours logged (7.0) is sufficient (>= 7)
+2025-10-02 18:56:31,202 - INFO - Conditions not met - no need to call DrJoy API
+2025-10-02 18:56:31,202 - INFO - Daily time entry check completed
+2025-10-02 19:05:28,491 - INFO - Starting daily time entry check...
+2025-10-02 19:05:28,491 - INFO - Checking time entries for: 2025-10-01
+2025-10-02 19:05:28,491 - INFO - Fetching time entries for 2025-10-01
+2025-10-02 19:05:28,908 - INFO - Retrieved 1 time entries
+2025-10-02 19:05:28,911 - INFO - Total hours logged: 7.0
+2025-10-02 19:05:28,912 - INFO - Hours logged (7.0) is sufficient (>= 7)
+2025-10-02 19:05:28,912 - INFO - Conditions not met - no need to call DrJoy API
+2025-10-02 19:05:28,912 - INFO - Daily time entry check completed

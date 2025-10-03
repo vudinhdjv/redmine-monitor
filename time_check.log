@@ -1,0 +1,15 @@
+2025-10-02 16:27:26,635 - INFO - No time entries found for yesterday
+2025-10-02 16:27:26,635 - INFO - Total hours logged: 5.5
+2025-10-02 16:27:26,636 - INFO - Hours logged (5.5) is less than 7
+2025-10-02 16:27:26,636 - INFO - Total hours logged: 7.5
+2025-10-02 16:27:26,636 - INFO - Hours logged (7.5) is sufficient (>= 7)
+2025-10-02 16:27:26,636 - INFO - Total hours logged: 7.0
+2025-10-02 16:27:26,636 - INFO - Hours logged (7.0) is sufficient (>= 7)
+2025-10-02 16:28:18,755 - INFO - Starting daily time entry check...
+2025-10-02 16:28:18,756 - INFO - Checking time entries for: 2025-10-01
+2025-10-02 16:28:18,756 - INFO - Fetching time entries for 2025-10-01
+2025-10-02 16:28:19,138 - INFO - Retrieved 1 time entries
+2025-10-02 16:28:19,139 - INFO - Total hours logged: 7.0
+2025-10-02 16:28:19,139 - INFO - Hours logged (7.0) is sufficient (>= 7)
+2025-10-02 16:28:19,139 - INFO - Conditions not met - no need to call DrJoy API
+2025-10-02 16:28:19,139 - INFO - Daily time entry check completed
