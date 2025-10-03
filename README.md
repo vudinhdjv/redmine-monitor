@@ -89,10 +89,55 @@ This project automatically checks Redmine time entries daily at 8 AM and calls a
 
 ## Configuration
 
-The script uses the following API credentials (configured in the Python script):
+### Environment Variables
 
-- **Redmine API**: Uses API key and session cookie for authentication
-- **DrJoy API**: Uses Bearer token and session cookies
+The application now uses environment variables for configuration. Create a `.env` file or set the following environment variables:
+
+#### Required Variables
+
+- `REDMINE_API_KEY` - Your Redmine API key
+- `REDMINE_USER_ID` - Your Redmine user ID
+- `DRJOY_AUTH_TOKEN` - Your DrJoy authentication token
+
+#### Optional Variables (with defaults)
+
+- `REDMINE_BASE_URL` - Redmine base URL (default: https://redmine.famishare.jp)
+- `DRJOY_BASE_URL` - DrJoy base URL (default: https://jackfruit.drjoy.famishare.jp)
+
+### Setting Up Environment Variables
+
+#### Option 1: Using .env file (Recommended for local development)
+
+1. Copy the example file:
+
+   ```bash
+   cp env.example .env
+   ```
+
+2. Edit `.env` with your actual values:
+   ```bash
+   REDMINE_API_KEY=your_actual_api_key_here
+   REDMINE_USER_ID=your_actual_user_id_here
+   DRJOY_AUTH_TOKEN=your_actual_auth_token_here
+   ```
+
+#### Option 2: Export environment variables
+
+```bash
+export REDMINE_API_KEY="your_actual_api_key_here"
+export REDMINE_USER_ID="your_actual_user_id_here"
+export DRJOY_AUTH_TOKEN="your_actual_auth_token_here"
+```
+
+#### Option 3: Docker Compose with .env file
+
+1. Create a `.env` file in the project root
+2. Add your environment variables to the `.env` file
+3. Docker Compose will automatically load the `.env` file
+
+### Legacy Configuration
+
+Previously, API credentials were hardcoded in the Python script. The application now validates that all required environment variables are set and will raise an error if any are missing.
 
 ## Testing
 

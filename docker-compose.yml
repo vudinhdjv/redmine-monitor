@@ -11,6 +11,13 @@ services:
     environment:
       # Timezone setting (optional)
       - TZ=Asia/Tokyo
+      # Redmine API Configuration
+      - REDMINE_API_KEY=${REDMINE_API_KEY}
+      - REDMINE_USER_ID=${REDMINE_USER_ID}
+      - REDMINE_BASE_URL=${REDMINE_BASE_URL:-https://redmine.famishare.jp}
+      # DrJoy API Configuration
+      - DRJOY_BASE_URL=${DRJOY_BASE_URL:-https://jackfruit.drjoy.famishare.jp}
+      - DRJOY_AUTH_TOKEN=${DRJOY_AUTH_TOKEN}
     networks:
       - time-checker-network
     # Health check to ensure the container is running

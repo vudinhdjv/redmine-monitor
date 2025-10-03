@@ -37,13 +37,21 @@ logger = logging.getLogger(__name__)
 class TimeEntryChecker:
     def __init__(self):
         # Redmine API configuration
-        self.redmine_api_key = "cb7bddb789ee08bb8dbad555137a5eed27cb4ad5"
-        self.redmine_user_id = "441"
-        self.redmine_base_url = "https://redmine.famishare.jp"
+        self.redmine_api_key = os.getenv("REDMINE_API_KEY")
+        self.redmine_user_id = os.getenv("REDMINE_USER_ID")
+        self.redmine_base_url = os.getenv("REDMINE_BASE_URL", "https://redmine.famishare.jp")
         
         # DrJoy API configuration
-        self.drjoy_base_url = "https://jackfruit.drjoy.famishare.jp"
-        self.drjoy_auth_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJwcm9kdWN0IjoiRFJKT1kiLCJwZXJzb25hbEZsYWciOmZhbHNlLCJvZmZpY2VfdHlwZSI6Ik1FRElDQUwiLCJ0d29fZmFjdG9yX2F1dGhlbnRpY2F0aW9uX2VuYWJsZWQiOmZhbHNlLCJyb2xlcyI6W10sIm9mZmljZV9zZXNzaW9uX2V4cGlyYXRpb24iOjAsIm9mZmljZV91c2VyX2lkIjoiNjU4M2E1YzliMGE1ODQwMDA3MjQzYmE5Iiwic2F2ZV9sb2dpbiI6ZmFsc2UsImVuYWJsZWQiOnRydWUsImF1dGhvcml0aWVzIjp7InJvbGUiOiJNUF8yIiwiZnVuYyI6eyJGUFNfNyI6WzEsMiwzLDQsNSw2LDcsMTIsMTUsMTYsMTgsMTldfX0sImNsaWVudF9pZCI6ImRyam95Iiwic2Nfam9iX3R5cGUiOm51bGwsInNhbWxfYmxvY2tlZF9kaXJlY3RfbG9naW4iOmZhbHNlLCJvZmZpY2VfaWQiOiI2NDU0YjYzNmY4ODIwNjAwMDc4NWI5MTUiLCJhdWQiOlsiZGVtbyJdLCJzY2hvb2wiOmZhbHNlLCJ1c2VyX2lkIjoiNjU4M2E1YzliMGE1ODQwMDA3MjQzYmFhIiwic2NvcGUiOlsib3BlbmlkIiwiZWxlYXJuaW5nIl0sIm5vbmxvY2tlZCI6dHJ1ZSwiZXhwIjoxNzU4OTM3NjE1LCJqdGkiOiIyZjNlZTU5OS1iOTc1LTQyZTctYjdlOC1lOGRjNjkyOGNhMTMifQ.kTWrggamoPpGp2TTHHRC0OvWfm4tQN8CEQOPC3PnkKMmiK_QVDvO6C2aow5gN0CP1LklbDWvgRHHWLVFCx_6T3Xuxxu6RkhIgCm3B7xH_em0lwpffLbPf7n216fWqLVwzCMR-n-lLEqqiwZn8sfqg7dWuvlkYJXSlTvuOok5fZ1NnYwYaeJKQ0C701i9pCKPjpf_qqk6Muk9d5ncJXBWPbhn8T7mr7zE6mq7ffzYfy45QEcnqT61A_6O36zLPmxq9K9707tSUfT4IOqd8JtetWmcDl6d1_YM9cSjrOScV_VEIQxVwUrLOuNXpNVBrITaKSqdoCVrSPSmXKy9go6ybw"
+        self.drjoy_base_url = os.getenv("DRJOY_BASE_URL", "https://jackfruit.drjoy.famishare.jp")
+        self.drjoy_auth_token = os.getenv("DRJOY_AUTH_TOKEN")
+        
+        # Validate required environment variables
+        if not self.redmine_api_key:
+            raise ValueError("REDMINE_API_KEY environment variable is required")
+        if not self.redmine_user_id:
+            raise ValueError("REDMINE_USER_ID environment variable is required")
+        if not self.drjoy_auth_token:
+            raise ValueError("DRJOY_AUTH_TOKEN environment variable is required")
         
 
     def get_yesterday_date(self) -> str:
@@ -142,7 +150,6 @@ class TimeEntryChecker:
             response = requests.post(
                 url, 
                 headers=headers, 
-                cookies=cookies, 
                 json=payload, 
                 timeout=30
             )
