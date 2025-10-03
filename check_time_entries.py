@@ -45,11 +45,6 @@ class TimeEntryChecker:
         self.drjoy_base_url = "https://jackfruit.drjoy.famishare.jp"
         self.drjoy_auth_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJwcm9kdWN0IjoiRFJKT1kiLCJwZXJzb25hbEZsYWciOmZhbHNlLCJvZmZpY2VfdHlwZSI6Ik1FRElDQUwiLCJ0d29fZmFjdG9yX2F1dGhlbnRpY2F0aW9uX2VuYWJsZWQiOmZhbHNlLCJyb2xlcyI6W10sIm9mZmljZV9zZXNzaW9uX2V4cGlyYXRpb24iOjAsIm9mZmljZV91c2VyX2lkIjoiNjU4M2E1YzliMGE1ODQwMDA3MjQzYmE5Iiwic2F2ZV9sb2dpbiI6ZmFsc2UsImVuYWJsZWQiOnRydWUsImF1dGhvcml0aWVzIjp7InJvbGUiOiJNUF8yIiwiZnVuYyI6eyJGUFNfNyI6WzEsMiwzLDQsNSw2LDcsMTIsMTUsMTYsMTgsMTldfX0sImNsaWVudF9pZCI6ImRyam95Iiwic2Nfam9iX3R5cGUiOm51bGwsInNhbWxfYmxvY2tlZF9kaXJlY3RfbG9naW4iOmZhbHNlLCJvZmZpY2VfaWQiOiI2NDU0YjYzNmY4ODIwNjAwMDc4NWI5MTUiLCJhdWQiOlsiZGVtbyJdLCJzY2hvb2wiOmZhbHNlLCJ1c2VyX2lkIjoiNjU4M2E1YzliMGE1ODQwMDA3MjQzYmFhIiwic2NvcGUiOlsib3BlbmlkIiwiZWxlYXJuaW5nIl0sIm5vbmxvY2tlZCI6dHJ1ZSwiZXhwIjoxNzU4OTM3NjE1LCJqdGkiOiIyZjNlZTU5OS1iOTc1LTQyZTctYjdlOC1lOGRjNjkyOGNhMTMifQ.kTWrggamoPpGp2TTHHRC0OvWfm4tQN8CEQOPC3PnkKMmiK_QVDvO6C2aow5gN0CP1LklbDWvgRHHWLVFCx_6T3Xuxxu6RkhIgCm3B7xH_em0lwpffLbPf7n216fWqLVwzCMR-n-lLEqqiwZn8sfqg7dWuvlkYJXSlTvuOok5fZ1NnYwYaeJKQ0C701i9pCKPjpf_qqk6Muk9d5ncJXBWPbhn8T7mr7zE6mq7ffzYfy45QEcnqT61A_6O36zLPmxq9K9707tSUfT4IOqd8JtetWmcDl6d1_YM9cSjrOScV_VEIQxVwUrLOuNXpNVBrITaKSqdoCVrSPSmXKy9go6ybw"
         
-        # Redmine session cookie
-        self.redmine_session_cookie = "_redmine_session=bDZCWDNvYW5mOUJScDJyemdBNVJ0eS90ekpNWmJDUkE2N0g1ci9KYXl6SFgvazg0WHJtc1VrU0lEcndhWFg0UmM4QWpUUmhodFJhaWZZTElQbGJhWTJFY2orcGZpY3daa3BIOXVEVzBjMFhvTDNoKzJmU092T0E4TUcyTU8vODhwNis5bFNjcFl2SmVTUllHdS9HZEFnWWpDb3hIcmJyUXBWcVRucTVmSUpQZEN6ZlZOaHZsN0d3VVdIbjc2c04xL01ieVk1TXVlR3YyYklKL2J6MGJscGZUN2QyNkhrekpTTEhwR3pwV3E0c1pkWXM1WkdzYmFVYUZyUnA0b2E2Tk5nUWtyYjhqUVUrdTlQWG8xS0pGb0JHVjduNlI1NkVOYXBtR0h6WDhUVXpqdnc2NUIrVEEwTGo4ZVN4eVRVS2NuY3BHeDNVcndLbHZXNWtmYW50SGk3aGQzYVFGdGkza21mdUkwTGltaGo5THZNTTVNT1JIS0FEcWVxSHF5eFhQODhCVmRkQlBnYWhmUmcxMnRPeGgzZTZGcDkyZmRJeS8wdzNtRWdpei96QmJ5bmZWaDNVQmEzNGN1Nm84T1J5Mkx0Sk9NTGI5aVJ3Z3RJU3d2bThuYWNzMTNjakZrZCtrcVA5VjFjM1JMUnNPUmtIakExc2lRZlFWcXh6RWFOMkM2Q2liVUZDS1ZybWdQUFlselJoZFVncmtkQ2QzKythOG5ySlVxT3dIR3RFPS0tWTB3M0g1M0c5N3RxWVZtZVdoVmN1UT09--511fdc886827928103f93e64f507cf85555ff689"
-        
-        # DrJoy session cookies
-        self.drjoy_cookies = "JSESSIONID=4A8B207CF7F90C3A9BD86D1627139DE9; jp_chatplus_vtoken=feritkv6m69logg7bs2k55c7cbd0; _ga=GA1.1.514609162.1747190698; _ga_KD58JPTMRK=GS2.1.s1747281683$o1$g1$t1747282168$j0$l0$h0; _ga_7KPL20CBEJ=GS2.1.s1758851213$o49$g1$t1758851251$j22$l0$h0"
 
     def get_yesterday_date(self) -> str:
         """Get yesterday's date in YYYY-MM-DD format."""
@@ -66,7 +61,6 @@ class TimeEntryChecker:
         }
         headers = {
             "X-Redmine-API-Key": self.redmine_api_key,
-            "Cookie": self.redmine_session_cookie
         }
         
         try:
@@ -134,8 +128,6 @@ class TimeEntryChecker:
             "sec-fetch-site": "same-origin",
             "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
         }
-        
-        cookies = self.drjoy_cookies
         
         payload = {
             "contents": "Daily time entry check - insufficient hours logged",
